@@ -1,0 +1,20 @@
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Editor
+*.swp
+*.swo
+.idea/
+
+# Ambiente local
+.env
+.env.local
+
+# Node (caso use ferramentas locais futuramente)
+node_modules/
+npm-debug.log
+
+# Playwright / screenshots temporários
+.playwright-mcp/
+*.png

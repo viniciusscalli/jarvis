@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JARVIS — Seu Assistente Pessoal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a href="#main-content" class="skip-link">Pular para o conteúdo</a>
+
+<!-- ── AUTH OVERLAY ──────────────────────────────────── -->
+<div class="auth-overlay" id="auth-overlay">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <svg width="40" height="40" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ag1" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#0A84FF"/>
+            <stop offset="100%" stop-color="#5E5CE6"/>
+          </linearGradient>
+        </defs>
+        <rect width="32" height="32" rx="9" fill="url(#ag1)"/>
+        <path d="M16 6C16.5 11.5 20.5 15.5 26 16C20.5 16.5 16.5 20.5 16 26C15.5 20.5 11.5 16.5 6 16C11.5 15.5 15.5 11.5 16 6Z" fill="white"/>
+        <circle cx="23" cy="9" r="1.5" fill="white" opacity="0.5"/>
+      </svg>
+      <span class="auth-brand">JARVIS</span>
+    </div>
+
+    <!-- Login -->
+    <div id="auth-form-login" style="display:flex;flex-direction:column;gap:.875rem">
+      <div>
+        <div class="auth-title">Entrar</div>
+        <div class="auth-sub">Seu assistente pessoal com IA</div>
+      </div>
+      <input type="email" class="inp auth-inp" id="auth-email" placeholder="Email" onkeydown="if(event.key==='Enter')authSignIn()">
+      <input type="password" class="inp auth-inp" id="auth-password" placeholder="Senha" onkeydown="if(event.key==='Enter')authSignIn()">
+      <div class="auth-error" id="auth-error"></div>
+      <button class="btn btn-gold auth-btn" id="auth-submit-login" onclick="authSignIn()">Entrar</button>
+      <div class="auth-links">
+        <button class="auth-link" onclick="showAuthForm('signup')">Criar conta</button>
+        <button class="auth-link" onclick="showAuthForm('reset')">Esqueci a senha</button>
+      </div>
+    </div>
+
+    <!-- Signup -->
+    <div id="auth-form-signup" style="display:none;flex-direction:column;gap:.875rem">
+      <div>
+        <div class="auth-title">Criar conta</div>
+        <div class="auth-sub">Comece a usar o JARVIS</div>
+      </div>
+      <input type="email" class="inp auth-inp" id="auth-email-signup" placeholder="Email" onkeydown="if(event.key==='Enter')authSignUp()">
+      <input type="password" class="inp auth-inp" id="auth-password-signup" placeholder="Senha (mín. 6 caracteres)" onkeydown="if(event.key==='Enter')authSignUp()">
+      <div class="auth-error" id="auth-error-signup"></div>
+      <button class="btn btn-gold auth-btn" id="auth-submit-signup" onclick="authSignUp()">Criar conta</button>
+      <div class="auth-links">
+        <button class="auth-link" onclick="showAuthForm('login')">Já tenho conta</button>
+      </div>
+    </div>
+
+    <!-- Reset password -->
+    <div id="auth-form-reset" style="display:none;flex-direction:column;gap:.875rem">
+      <div>
+        <div class="auth-title">Recuperar senha</div>
+        <div class="auth-sub">Enviaremos um link para seu email</div>
+      </div>
+      <input type="email" class="inp auth-inp" id="auth-email-reset" placeholder="Email" onkeydown="if(event.key==='Enter')authReset()">
+      <div class="auth-error" id="auth-error-reset"></div>
+      <button class="btn btn-gold auth-btn" id="auth-submit-reset" onclick="authReset()">Enviar link</button>
+      <div class="auth-links">
+        <button class="auth-link" onclick="showAuthForm('login')">Voltar ao login</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="app">
+
+<!-- ── SIDEBAR ─────────────────────────────────── -->
+<nav class="sidebar">
+  <div class="sidebar-brand">
+    <div class="jarvis-logo">
+      <div class="jarvis-wordmark">
+        <!-- Ícone SVG JARVIS — AI Spark -->
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="jarvis-icon" style="flex-shrink:0">
+          <defs>
+            <linearGradient id="jg1" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#0A84FF"/>
+              <stop offset="100%" stop-color="#5E5CE6"/>
+            </linearGradient>
+          </defs>
+          <!-- App icon container -->
+          <rect width="32" height="32" rx="9" fill="url(#jg1)"/>
+          <!-- Spark principal — estrela de 4 pontas com curvas suaves -->
+          <path d="M16 6C16.5 11.5 20.5 15.5 26 16C20.5 16.5 16.5 20.5 16 26C15.5 20.5 11.5 16.5 6 16C11.5 15.5 15.5 11.5 16 6Z" fill="white"/>
+          <!-- Spark secundário menor — detalhe de profundidade -->
+          <circle cx="23" cy="9" r="1.5" fill="white" opacity="0.5"/>
+        </svg>
+        <span class="jarvis-letters">JARVIS</span>
+      </div>
+      <div class="jarvis-slogan">Seu Assistente Pessoal</div>
+    </div>
+  </div>
+  <div class="sidebar-scroll">
+    <div class="nav-section">Principal</div>
+    <div class="nav-item active" id="nav-overview" onclick="go('overview')"><i class="ti ti-layout-dashboard"></i> Visão geral</div>
+    <div class="nav-item" id="nav-chat" onclick="go('chat')"><i class="ti ti-message-circle-2"></i> Chat IA <span class="nav-badge" id="nb-chat" style="background:var(--gold);color:var(--bg)">IA</span></div>
+    <div class="nav-section">Organização</div>
+    <div class="nav-item" id="nav-tasks" onclick="go('tasks')"><i class="ti ti-check"></i> Tarefas <span class="nav-badge" id="nb-tasks">0</span></div>
+    <div class="nav-item" id="nav-habits" onclick="go('habits')"><i class="ti ti-repeat"></i> Rotina <span class="nav-badge" id="nb-habits">0</span></div>
+    <div class="nav-item" id="nav-reminders" onclick="go('reminders')"><i class="ti ti-bell"></i> Lembretes <span class="nav-badge" id="nb-rems">0</span></div>
+    <div class="nav-item" id="nav-notes" onclick="go('notes')"><i class="ti ti-notes"></i> Notas <span class="nav-badge" id="nb-notes">0</span></div>
+    <div class="nav-section">Ferramentas</div>
+    <div class="nav-item" id="nav-voice" onclick="go('voice')"><i class="ti ti-microphone"></i> Voz → Tarefas <span class="nav-badge" style="background:var(--gold);color:var(--bg);font-size:9px">NOVO</span></div>
+    <div class="nav-item" id="nav-tags" onclick="go('tags')"><i class="ti ti-tag"></i> Tags <span class="nav-badge" id="nb-tags">0</span></div>
+  </div>
+  <div class="sidebar-foot">
+    <button class="foot-btn" onclick="toggleTheme()" aria-label="Alternar tema"><i class="ti ti-sun" id="t-icon"></i><span id="t-label">Modo claro</span></button>
+    <button class="foot-btn" onclick="askNotif()" aria-label="Gerenciar notificações"><i class="ti ti-bell-ringing"></i><span id="n-label">Notificações</span></button>
+    <button class="foot-btn" onclick="sbExport()" aria-label="Exportar dados"><i class="ti ti-download"></i><span>Exportar dados</span></button>
+    <button class="foot-btn" style="color:var(--red-t)" onclick="authSignOut()" aria-label="Sair da conta"><i class="ti ti-logout"></i><span>Sair</span></button>
+  </div>
+</nav>
+
+<!-- ── MAIN ────────────────────────────────────── -->
+<div class="main" id="main-content">
+  <div class="topbar">
+    <div class="top-info">
+      <div class="top-greeting" id="tg">Bom dia</div>
+      <div class="top-date" id="td"></div>
+    </div>
+    <div class="top-right">
+      <div class="status-dot" title="Online"></div>
+      <div class="weather-pill" id="wt"><i class="ti ti-cloud"></i><span id="wv">--</span></div>
+      <button class="btn btn-ghost btn-sm" onclick="loadWeather()" title="Atualizar clima" aria-label="Atualizar clima"><i class="ti ti-refresh"></i></button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ── OVERVIEW ────────────────────────────── -->
+    <div class="panel active" id="panel-overview">
+      <div class="ph">
+        <div>
+          <div class="ph-title">Seu dia, organizado</div>
+          <div class="ph-sub">Resumo completo — tudo que importa em um lugar</div>
+        </div>
+      </div>
+      <!-- Botão de gravação de voz -->
+      <div class="ov-voice-banner" id="ov-voice-banner" onclick="ovToggleRecording()">
+        <div class="ov-voice-btn"><i class="ti ti-microphone" id="ov-mic-icon"></i></div>
+        <div class="ov-voice-info">
+          <div class="ov-voice-title" id="ov-voice-title">Gravar mensagem de voz</div>
+          <div class="ov-voice-sub" id="ov-voice-sub">Fale suas tarefas, lembretes e compromissos — a IA organiza tudo</div>
+        </div>
+        <i class="ti ti-chevron-right ov-voice-arrow" id="ov-voice-arrow"></i>
+      </div>
+      <div class="ov-voice-transcript-mini" id="ov-transcript-mini"></div>
+      <div class="ov-voice-actions" id="ov-voice-actions">
+        <button class="btn btn-gold btn-sm" onclick="ovExtract(event)"><i class="ti ti-sparkles"></i> Extrair e criar</button>
+        <button class="btn btn-ghost btn-sm" onclick="ovClear(event)"><i class="ti ti-x"></i> Cancelar</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card"><i class="ti ti-checkbox stat-icon" style="color:var(--green-t)"></i><div class="stat-num" id="sv-t">0</div><div class="stat-label">Tarefas abertas</div></div>
+        <div class="stat-card"><i class="ti ti-flame stat-icon" style="color:var(--red-t)"></i><div class="stat-num" id="sv-u">0</div><div class="stat-label">Urgentes</div></div>
+        <div class="stat-card"><i class="ti ti-bell stat-icon" style="color:var(--amber-t)"></i><div class="stat-num" id="sv-r">0</div><div class="stat-label">Lembretes hoje</div></div>
+        <div class="stat-card"><i class="ti ti-leaf stat-icon" style="color:var(--gold2)"></i><div class="stat-num" id="sv-h">0</div><div class="stat-label">Hábitos hoje</div></div>
+      </div>
+      <div class="sl">Urgentes em aberto</div>
+      <div id="ov-urg"></div>
+      <div class="divider"></div>
+      <div class="sl">Próximos lembretes</div>
+      <div id="ov-rem"></div>
+      <div class="divider"></div>
+      <div class="sl">Hábitos de hoje</div>
+      <div id="ov-hab"></div>
+      <div class="divider"></div>
+      <div class="sl">Últimas notas</div>
+      <div id="ov-not"></div>
+    </div>
+
+    <!-- ── CHAT ────────────────────────────────── -->
+    <div class="panel" id="panel-chat">
+      <div class="ph">
+        <div><div class="ph-title">Chat com IA</div><div class="ph-sub">Powered by Claude · converse em linguagem natural</div></div>
+      </div>
+      <div class="card" style="margin-bottom:.875rem">
+        <div style="font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.625rem;font-family:var(--font-d)">Chave API Anthropic</div>
+        <div style="display:flex;gap:7px">
+          <input type="password" class="inp" id="ak" placeholder="sk-ant-..." style="font-family:monospace;font-size:12px">
+          <button class="btn btn-ghost btn-sm" onclick="saveKey()"><i class="ti ti-device-floppy"></i> Salvar</button>
+        </div>
+        <div class="tip" style="margin-top:.625rem"><i class="ti ti-lock"></i> Salva apenas no seu navegador. Nunca enviada a terceiros. Obtenha em console.anthropic.com</div>
+      </div>
+      <div class="chat-wrap">
+        <div class="chat-msgs" id="chat-msgs">
+          <div class="chat-msg">
+            <div class="chat-av ai">✦</div>
+            <div class="chat-bubble ai">Olá! Sou seu assistente pessoal com IA. Posso ajudar com planejamento, análise, redação ou qualquer dúvida. Como posso te ajudar hoje?</div>
+          </div>
+        </div>
+        <div class="chat-inp-wrap">
+          <textarea class="chat-textarea" id="ci" placeholder="Escreva sua mensagem... (Enter para enviar)" rows="1" onkeydown="ckd(event)" oninput="ag(this)"></textarea>
+          <button class="btn btn-gold" onclick="sendMsg()" id="csb"><i class="ti ti-send"></i></button>
+        </div>
+        <div class="chat-note">Mensagens enviadas diretamente à API Anthropic com sua chave</div>
+      </div>
+    </div>
+
+    <!-- ── TASKS ───────────────────────────────── -->
+    <div class="panel" id="panel-tasks">
+      <div class="ph">
+        <div><div class="ph-title">Tarefas</div><div class="ph-sub">Organize por área, prioridade e prazo</div></div>
+        <button class="btn btn-gold btn-sm" onclick="document.getElementById('ti').focus()"><i class="ti ti-plus"></i> Nova tarefa</button>
+      </div>
+      <div class="add-row">
+        <input type="text" class="inp" id="ti" placeholder="Descrição da tarefa..." onkeydown="if(event.key==='Enter')addTask()">
+        <select class="inp" id="ta" style="width:130px"><option value="profissional">Profissional</option><option value="pessoal">Pessoal</option></select>
+        <select class="inp" id="tp" style="width:110px"><option value="urgente">Urgente</option><option value="normal">Normal</option><option value="someday">Someday</option></select>
+        <input type="date" class="inp" id="td2" style="width:145px">
+        <button class="btn btn-gold" onclick="addTask()"><i class="ti ti-plus"></i> Adicionar</button>
+      </div>
+      <div id="tts" style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-bottom:.75rem;min-height:22px"></div>
+      <div class="filters" id="tfl">
+        <button class="chip active" onclick="flt('all',this)">Todas</button>
+        <button class="chip" onclick="flt('profissional',this)">Profissional</button>
+        <button class="chip" onclick="flt('pessoal',this)">Pessoal</button>
+        <button class="chip" onclick="flt('urgente',this)">Urgente</button>
+        <button class="chip" onclick="flt('normal',this)">Normal</button>
+        <button class="chip" onclick="flt('someday',this)">Someday</button>
+        <button class="chip" onclick="flt('pendente',this)">Pendente</button>
+        <button class="chip" onclick="flt('concluida',this)">Concluída</button>
+      </div>
+      <div class="task-list" id="tl"></div>
+    </div>
+
+    <!-- ── HABITS ──────────────────────────────── -->
+    <div class="panel" id="panel-habits">
+
+      <!-- Cabeçalho + Dia perfeito -->
+      <div class="ph" style="align-items:center">
+        <div>
+          <div class="ph-title">Rotina</div>
+          <div class="ph-sub" id="h-progress-sub">Carregando...</div>
+        </div>
+        <div id="perfect-day-badge" style="display:none;align-items:center;gap:7px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--bg);padding:6px 14px;border-radius:99px;font-family:var(--font-d);font-size:12px;font-weight:700;letter-spacing:.04em;animation:cardIn .4s ease">
+          <i class="ti ti-star" style="font-size:13px"></i> DIA PERFEITO!
+        </div>
+      </div>
+
+      <!-- Seletor de dias -->
+      <div class="h-day-strip" id="h-day-strip"></div>
+
+      <!-- Barra de progresso do dia -->
+      <div class="h-day-bar-wrap">
+        <div class="h-day-bar-track"><div class="h-day-bar-fill" id="h-day-bar-fill" style="width:0%"></div></div>
+        <span class="h-day-bar-label" id="h-day-bar-label">0/0 concluído</span>
+      </div>
+
+      <!-- Sub-tabs: Hoje / Relatórios / Gerenciar -->
+      <div class="h-tabs">
+        <button class="h-tab active" id="ht-today" onclick="hTab('today')"><i class="ti ti-sun"></i> Hoje</button>
+        <button class="h-tab" id="ht-reports" onclick="hTab('reports')"><i class="ti ti-chart-bar"></i> Relatórios</button>
+        <button class="h-tab" id="ht-manage" onclick="hTab('manage')"><i class="ti ti-settings"></i> Gerenciar</button>
+      </div>
+
+      <!-- HOJE -->
+      <div id="hv-today">
+        <div id="h-pending-section">
+          <div class="sl" style="margin-top:.75rem">Metas do dia</div>
+          <div id="h-list-pending"></div>
+        </div>
+        <div id="h-done-section">
+          <div class="sl" style="margin-top:.875rem">Concluído</div>
+          <div id="h-list-done"></div>
+        </div>
+      </div>
+
+      <!-- RELATÓRIOS -->
+      <div id="hv-reports" style="display:none">
+        <div class="h-report-summary" id="h-report-summary"></div>
+        <div class="sl" style="margin-top:1rem">Desempenho por hábito</div>
+        <div id="h-report-list"></div>
+      </div>
+
+      <!-- GERENCIAR / NOVO HÁBITO -->
+      <div id="hv-manage" style="display:none">
+        <div class="card" style="margin-bottom:1rem">
+          <div style="font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.875rem;font-family:var(--font-d)">Novo hábito ou meta</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;gap:7px;flex-wrap:wrap">
+              <input type="text" class="inp" id="hi" placeholder="Nome do hábito..." style="flex:1;min-width:160px" onkeydown="if(event.key==='Enter')addHabit()">
+              <select class="inp" id="h-type" style="width:140px">
+                <option value="yesno">Sim/Não</option>
+                <option value="counter">Contador (meta numérica)</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:7px;flex-wrap:wrap" id="h-counter-row" style="display:none">
+              <input type="number" class="inp" id="h-target" placeholder="Meta (ex: 200)" style="width:130px" min="1">
+              <select class="inp" id="h-period" style="width:155px">
+                <option value="year">Este ano</option>
+                <option value="month">Este mês</option>
+                <option value="week">Esta semana</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:7px;flex-wrap:wrap">
+              <select class="inp" id="hf" style="width:140px">
+                <option value="daily">Todo dia</option>
+                <option value="weekdays">Dias úteis</option>
+                <option value="weekend">Fins de semana</option>
+              </select>
+              <select class="inp" id="h-window" style="width:140px">
+                <option value="">Qualquer horário</option>
+                <option value="morning">Manhã</option>
+                <option value="afternoon">Tarde</option>
+                <option value="evening">Noite</option>
+              </select>
+              <input type="text" class="inp" id="h-emoji" placeholder="Emoji (opcional)" style="width:120px" maxlength="4">
+            </div>
+          </div>
+          <button class="btn btn-gold" style="margin-top:.875rem" onclick="addHabit()"><i class="ti ti-plus"></i> Adicionar hábito</button>
+        </div>
+        <div class="sl">Hábitos cadastrados</div>
+        <div id="hl-all"></div>
+      </div>
+
+    </div>
+
+    <!-- ── REMINDERS ───────────────────────────── -->
+    <div class="panel" id="panel-reminders">
+      <div class="ph">
+        <div><div class="ph-title">Lembretes</div><div class="ph-sub">Com notificações reais do navegador</div></div>
+      </div>
+      <div class="add-row">
+        <input type="text" class="inp" id="ri" placeholder="O que não posso esquecer..." onkeydown="if(event.key==='Enter')addRem()">
+        <input type="datetime-local" class="inp" id="rdt" style="width:195px">
+        <button class="btn btn-gold" onclick="addRem()"><i class="ti ti-bell-plus"></i> Adicionar</button>
+      </div>
+      <div id="rl"></div>
+    </div>
+
+    <!-- ── NOTES ───────────────────────────────── -->
+    <div class="panel" id="panel-notes">
+      <div class="ph">
+        <div><div class="ph-title">Notas</div><div class="ph-sub">Capture ideias e anotações rapidamente</div></div>
+      </div>
+      <div style="margin-bottom:1rem">
+        <textarea class="inp" id="ni" placeholder="Anotação rápida..."></textarea>
+        <div class="add-row" style="margin-top:7px;margin-bottom:0">
+          <select class="inp" id="na" style="width:130px"><option value="profissional">Profissional</option><option value="pessoal">Pessoal</option></select>
+          <div id="nts" style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;flex:1"></div>
+          <button class="btn btn-gold" onclick="addNote()"><i class="ti ti-plus"></i> Salvar nota</button>
+        </div>
+      </div>
+      <div class="notes-grid" id="ng"></div>
+    </div>
+
+    <!-- ── VOZ → TAREFAS ──────────────────────── -->
+    <div class="panel" id="panel-voice">
+      <div class="ph">
+        <div><div class="ph-title">Voz → Tarefas</div><div class="ph-sub">Fale livremente — o JARVIS extrai tarefas e lembretes automaticamente</div></div>
+      </div>
+
+      <div class="voice-tip">
+        <i class="ti ti-bulb" style="flex-shrink:0;margin-top:1px"></i>
+        <span>Diga algo como: <em>"Preciso ligar para o cliente amanhã às 14h, enviar o relatório até sexta e não esquecer da reunião de quinta"</em> — o JARVIS vai identificar tudo automaticamente.</span>
+      </div>
+
+      <div class="voice-center">
+        <div>
+          <button class="mic-btn" id="mic-btn" onclick="toggleRecording()">
+            <i class="ti ti-microphone" id="mic-icon"></i>
+          </button>
+        </div>
+        <div class="mic-status" id="mic-status">Clique para gravar</div>
+      </div>
+
+      <!-- Transcrição em tempo real -->
+      <div class="sl">Transcrição</div>
+      <div class="voice-transcript" id="voice-transcript"></div>
+
+      <div style="display:flex;gap:8px;margin-top:.875rem;flex-wrap:wrap">
+        <button class="btn btn-gold" id="btn-extract" onclick="extractFromVoice()" style="display:none">
+          <i class="ti ti-sparkles"></i> Extrair tarefas e lembretes
+        </button>
+        <button class="btn btn-ghost" onclick="clearVoice()" id="btn-clear-voice" style="display:none">
+          <i class="ti ti-trash"></i> Limpar
+        </button>
+      </div>
+
+      <!-- Itens extraídos -->
+      <div class="voice-extracted" id="voice-extracted" style="display:none">
+        <div class="sl" style="margin-top:1.25rem">Itens extraídos pela IA</div>
+        <div id="extracted-list"></div>
+        <div style="display:flex;gap:8px;margin-top:1rem;flex-wrap:wrap">
+          <button class="btn btn-gold" onclick="confirmExtracted()">
+            <i class="ti ti-check"></i> Confirmar selecionados
+          </button>
+          <button class="btn btn-ghost" onclick="document.getElementById('voice-extracted').style.display='none'">
+            Cancelar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TAGS ────────────────────────────────── -->
+    <div class="panel" id="panel-tags">
+      <div class="ph">
+        <div><div class="ph-title">Tags</div><div class="ph-sub">Categorize tarefas e notas com cores personalizadas</div></div>
+      </div>
+      <div class="card" style="margin-bottom:1rem">
+        <div style="font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.75rem;font-family:var(--font-d)">Nova tag</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <input type="text" class="inp" id="tni" placeholder="Nome da tag..." style="width:160px" onkeydown="if(event.key==='Enter')mkTag()">
+          <div class="swatches" id="sw"></div>
+          <button class="btn btn-gold btn-sm" onclick="mkTag()"><i class="ti ti-plus"></i> Criar</button>
+        </div>
+      </div>
+      <div class="sl">Tags criadas</div>
+      <div class="tags-wrap" id="at"></div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="js/supabase.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
