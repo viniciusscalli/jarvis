@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>Fluxo — organize tarefas, tempo e hábitos</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/views.css">
+</head>
+<body>
+
+  <!-- ══ TELA DE SETUP (config.js sem credenciais) ══ -->
+  <div id="screen-setup" class="screen" hidden>
+    <div class="card">
+      <div class="logo"><i class="ti ti-wave-sine"></i> Fluxo</div>
+      <h2>Quase lá! Falta conectar seu banco</h2>
+      <p>O Fluxo guarda seus dados num projeto <strong>Supabase</strong> gratuito, só seu. Configure em 3 passos:</p>
+      <ol class="setup-steps">
+        <li>Crie um projeto grátis em <a href="https://supabase.com" target="_blank" rel="noopener">supabase.com</a></li>
+        <li>No <em>SQL Editor</em>, cole e execute o conteúdo de <code>schema.sql</code></li>
+        <li>Copie a <em>URL</em> e a <em>anon key</em> (Settings → API) para <code>js/config.js</code></li>
+      </ol>
+      <p class="muted">Guia detalhado com imagens dos menus: <code>SETUP.md</code></p>
+    </div>
+  </div>
+
+  <!-- ══ TELA DE LOGIN ══ -->
+  <div id="screen-auth" class="screen" hidden>
+    <div class="card">
+      <div class="logo"><i class="ti ti-wave-sine"></i> Fluxo</div>
+      <p class="tagline">Tarefas, calendário, foco e hábitos — em um só lugar.</p>
+      <label class="fld">E-mail
+        <input id="auth-email" type="email" autocomplete="email" placeholder="voce@exemplo.com">
+      </label>
+      <label class="fld">Senha
+        <input id="auth-pass" type="password" autocomplete="current-password" placeholder="••••••••">
+      </label>
+      <div id="auth-msg" class="auth-msg"></div>
+      <button id="auth-signin" class="btn primary block">Entrar</button>
+      <button id="auth-signup" class="btn ghost block">Criar conta</button>
+      <button id="auth-forgot" class="btn link block">Esqueci minha senha</button>
+    </div>
+  </div>
+
+  <!-- ══ APP ══ -->
+  <div id="app" hidden>
+    <nav id="icon-rail" aria-label="Navegação principal">
+      <div class="rail-logo"><i class="ti ti-wave-sine"></i></div>
+      <button data-nav-view="tasks"    onclick="Router.go('tasks/today')"    title="Tarefas"><i class="ti ti-checkbox"></i><span>Tarefas</span></button>
+      <button data-nav-view="calendar" onclick="Router.go('calendar')"       title="Calendário"><i class="ti ti-calendar-month"></i><span>Agenda</span></button>
+      <button data-nav-view="matrix"   onclick="Router.go('matrix')"         title="Matriz de Eisenhower"><i class="ti ti-layout-grid"></i><span>Matriz</span></button>
+      <button data-nav-view="pomodoro" onclick="Router.go('pomodoro')"       title="Pomodoro"><i class="ti ti-brand-peanut"></i><span>Foco</span><em id="rail-pomo" class="rail-badge" hidden></em></button>
+      <button data-nav-view="habits"   onclick="Router.go('habits')"         title="Hábitos"><i class="ti ti-flame"></i><span>Hábitos</span></button>
+      <div class="rail-spacer"></div>
+      <button data-nav-view="settings" onclick="Router.go('settings')"       title="Ajustes"><i class="ti ti-settings"></i><span>Ajustes</span></button>
+    </nav>
+
+    <main id="panel-main"></main>
+
+    <span id="user-email" hidden></span>
+  </div>
+
+  <div id="toast" role="status"></div>
+  <div id="modal-root"></div>
+
+  <!-- ordem de dependência — scripts clássicos, sem build -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/recurrence.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pomodoro.js"></script>
+  <script src="js/views/tasks.js"></script>
+  <script src="js/views/calendar.js"></script>
+  <script src="js/views/matrix.js"></script>
+  <script src="js/views/pomodoro.js"></script>
+  <script src="js/views/habits.js"></script>
+  <script src="js/views/settings.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

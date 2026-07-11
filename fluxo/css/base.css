@@ -1,0 +1,96 @@
+/* ── FLUXO — reset + design tokens ───────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+[hidden] { display: none !important; }
+
+:root {
+  --accent:        #4772fa;
+  --accent-soft:   rgba(71, 114, 250, .12);
+  --danger:        #e03131;
+  --ok:            #2f9e44;
+
+  /* prioridades (padrão TickTick) */
+  --pri-3: #e03131;
+  --pri-2: #f59f00;
+  --pri-1: #4772fa;
+  --pri-0: #9aa0ac;
+
+  --radius:    10px;
+  --radius-sm: 6px;
+  --shadow:    0 8px 30px rgba(0, 0, 0, .12);
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* tema claro (default) */
+  --bg:      #f6f7f9;
+  --panel:   #ffffff;
+  --panel-2: #f0f1f4;
+  --border:  #e4e6eb;
+  --text:    #1c1e26;
+  --text-2:  #6b7180;
+  --text-3:  #9aa0ac;
+  --hover:   rgba(0, 0, 0, .045);
+}
+
+[data-theme="dark"] {
+  --bg:      #111318;
+  --panel:   #16181d;
+  --panel-2: #1d2027;
+  --border:  #262a33;
+  --text:    #e8eaf0;
+  --text-2:  #9aa1b0;
+  --text-3:  #666d7c;
+  --hover:   rgba(255, 255, 255, .06);
+  --accent-soft: rgba(71, 114, 250, .2);
+  --shadow:  0 8px 30px rgba(0, 0, 0, .45);
+}
+
+html { height: 100%; }
+body {
+  height: 100%;
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+input, select, textarea {
+  font: inherit;
+  color: var(--text);
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  outline: none;
+  width: 100%;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+
+a { color: var(--accent); }
+code {
+  background: var(--panel-2);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: .92em;
+}
+hr { border: 0; border-top: 1px solid var(--border); }
+
+::selection { background: var(--accent-soft); }
+
+/* scrollbars discretas */
+* { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+*::-webkit-scrollbar-track { background: transparent; }
